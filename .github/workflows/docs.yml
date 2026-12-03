@@ -19,7 +19,7 @@ permissions:
 jobs:
   docs:
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
-    uses: gold-standard-phantoms/github-actions/.github/workflows/deploy-docs.yml@v0.6.0
+    uses: gold-standard-phantoms/github-actions/.github/workflows/deploy-docs.yml@v0.6.1
     with:
       project: spirit-phantom
       python_version: "3.11"
@@ -29,7 +29,7 @@ jobs:
 
   pages:
     if: github.ref == 'refs/heads/main'
-    uses: gold-standard-phantoms/github-actions/.github/workflows/deploy-pages.yml@v0.6.0
+    uses: gold-standard-phantoms/github-actions/.github/workflows/deploy-pages.yml@v0.6.1
     permissions:
       contents: read
       pages: write
