@@ -47,14 +47,13 @@ By default, `register` uses the default SPIRIT atlas set and caches files locall
 The pinned download URLs and expected SHA-256 values are configured in
 `src/spirit_phantom/__init__.py`.
 
-The first run may require network access; both the signal and component atlases are
-prefetched before registration so the late component download does not look like a hang.
+The first run may need network access. The command prefetches the signal atlas and the component atlas before registration, so a late component download does not look like a hang.
 Subsequent runs reuse the cache.
 
-If registration fails with a memory / RAM error, download a lower-resolution atlas
-(for example `vx0.5` or `vx1.0` instead of the default `vx0.25`) from
-[phantoms/SPIRIT/atlas](https://github.com/gold-standard-phantoms/public-data/tree/main/phantoms/SPIRIT/atlas),
-pass it as the moving image, and use the matching `*_components.nii.gz` for analyses.
+If registration fails because the process runs out of memory, download a lower-resolution atlas from
+[phantoms/SPIRIT/atlas](https://github.com/gold-standard-phantoms/public-data/tree/main/phantoms/SPIRIT/atlas).
+Use `vx0.5` or `vx1.0` instead of the default `vx0.25`.
+Pass that file as the moving image, and use the matching `*_components.nii.gz` for analyses.
 Also try closing other applications, or running on a machine with more RAM.
 
 Registration prints numbered stage progress with elapsed times:
@@ -265,7 +264,7 @@ non-default atlas. Outputs default to
 
 Options:
 
-- `--ramp-slope-degrees`: wedge angle α (15° for SPIRIT).
+- `--ramp-slope-degrees`: wedge angle α (15 ° for SPIRIT).
 - `--discard-edge-lines`: profile lines dropped from each side of a wedge
   before averaging, to reduce partial-volume contamination (default 1; 0 keeps
   all five lines).

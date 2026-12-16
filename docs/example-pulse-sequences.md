@@ -45,15 +45,15 @@ $$
 T[^{\circ}\mathrm{C}] = 193.35 - 1.02 \times 10^{8} \cdot \frac{|\Delta f_{12}|}{\gamma B_0}
 $$
 
-where $T$ is the temperature in °C, $|\Delta f_{12}|$ is the frequency difference
-between the two peaks in Hz, $\gamma$ is the ¹H gyromagnetic ratio in Hz/T, and
-$B_0$ is the main field strength in tesla. At about 20°C that difference is about
-108.5 Hz at 1.5 T and 217 Hz at 3.0 T. This will result in a beat frequency of
-in-phase and out-of-phase signals which need to be properly sampled. Our own
-experience to obtain a proper fit is to have a sampling frequency close to
-1 kHz. Thus, if the minimum inter-echo spacing is ~2 ms, one can achieve such a
-high sampling frequency by shifting two acquisitions by half the minimum
-inter-echo spacing (see below).
+$T$ is the temperature in °C. $|\Delta f_{12}|$ is the frequency difference
+between the two peaks in Hz. $\gamma$ is the ¹H gyromagnetic ratio in Hz/T.
+$B_0$ is the main field strength in tesla. At about 20 °C that difference is about
+108.5 Hz at 1.5 T and 217 Hz at 3.0 T.
+
+The two peaks then beat, so the in-phase and out-of-phase signals must be sampled
+properly. A sampling frequency close to 1 kHz gives a stable fit. If the minimum
+inter-echo spacing is about 2 ms, shift a second acquisition by half that spacing
+(see below). That shift reaches the 1 kHz sampling rate.
 
 | Parameter | Guidance |
 | --- | --- |
@@ -67,9 +67,9 @@ inter-echo spacing (see below).
 | Averages | One or two |
 | Scan time | Usually about 1–2 minutes |
 
-Shifting the first echo by half the inter-echo spacing interleaves the two echo
-trains and roughly doubles the temporal sampling rate (for example from ~2–3 ms
-to ~1–1.5 ms).
+Shift the first echo by half the inter-echo spacing. The two echo trains then
+interleave, and the temporal sampling rate roughly doubles (for example from
+about 2–3 ms to about 1–1.5 ms).
 
 ### Echo-time text files
 

@@ -42,9 +42,9 @@ with magnitude \(\|d\|\) and radius from the phantom isocentre
 \(\|p_m\|\). Aggregate mean / max / RMS magnitudes are written to
 `distortion_summary.csv`.
 
-Under the assumption that elastix has split pose into the rigid stage and
-shape change into affine + B-spline, \(d\) is the deformation induced by those
-two stages between the pose-aligned frame and atlas space.
+This reading assumes elastix put pose in the rigid stage and shape change in
+the affine and B-spline stages. Then \(d\) is the deformation those two stages
+induce between the pose-aligned frame and atlas space.
 
 ```mermaid
 flowchart LR
@@ -151,10 +151,9 @@ revisit before treating the numbers as a formal specification:
    elastix fit. Misregistration, intensity artefacts, or an under-constrained
    B-spline can invent or hide deformation. Checkerboards and the fixed-space
    fiducial mask are required QC, not optional.
-2. **Affine + B-spline together.** Linear gradient scaling / shear is often
-   what MRI QA means by geometric distortion, but some protocols report only
-   the non-linear (B-spline) part after a separate similarity or affine fit to
-   the markers. This implementation reports both stages combined.
+2. **Affine + B-spline together.** MRI QA often takes geometric distortion to be linear gradient scaling or shear.
+   Some protocols report only the non-linear (B-spline) part, after a separate
+   similarity or affine fit to the markers. This implementation reports both stages combined.
 3. **Marker detection vs transform pull-back.** The method does not detect
    spheres in the scan. It trusts that \(T^{-1}(p_m)\) coincides with the true
    marker centres. An independent detection + correspondence pipeline would be
