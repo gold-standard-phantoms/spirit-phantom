@@ -6,7 +6,7 @@ Tools for analysing Gold Standard Phantoms (GSP) SPIRIT phantom data.
 
     As with any QA tool, please validate results against your own reference before relying on them.
 
-Typical use is a three-stage pipeline: register the SPIRIT atlas to a high-resolution phantom scan, transfer those labels onto a clinical image of interest, then analyse using the atlas in that image's space.
+Typical use is a three-stage pipeline. Register the SPIRIT atlas to a high-resolution phantom scan. Transfer those labels onto a clinical image of interest. Then analyse using the atlas in that image's space.
 
 ```mermaid
 flowchart LR
@@ -28,7 +28,7 @@ flowchart LR
   mapped --> analyseCmd
 ```
 
-Skip the transfer step when the clinical image is the registration target: `register` already puts the atlas on that grid and you can analyse immediately (for example `analyse vial-measurements`). Use `analyse map-mask` when the scan of interest is a different grid, such as a multi-echo series. `analyse eg-thermometry` maps the ethylene glycol vials onto that series and estimates their temperature.
+Skip `map-mask` when the clinical image is the registration target. `register` places the atlas on that grid, and `analyse vial-measurements` can use it directly. Use `analyse map-mask` when the scan of interest sits on another grid, such as a multi-echo series. `analyse eg-thermometry` maps the ethylene glycol vials onto that series and estimates their temperature.
 
 ## What you can do
 

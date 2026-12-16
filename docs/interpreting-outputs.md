@@ -21,7 +21,7 @@ In a successful registration, phantom outlines, vials, and wedges remain continu
 
 ### Poor registration
 
-When registration fails, the same structures do not meet at tile boundaries: circles look stepped, vial walls jump, and slice wedges are offset between atlas and MRI tiles.
+When registration fails, the same structures do not meet at tile boundaries. Circles look stepped. Vial walls jump. Slice wedges are offset between the atlas tiles and the MRI tiles.
 
 | ![Poor registration checkerboard, slice 85](images/poor/checkerboard_itk_slice_085.png) | ![Poor registration checkerboard, slice 128](images/poor/checkerboard_itk_slice_128.png) | ![Poor registration checkerboard, slice 170](images/poor/checkerboard_itk_slice_170.png) |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Generate these overlays from the CLI with `--generate-checkerboards`, or from Py
 
 ## Slice thickness
 
-`register --analyse slice-thickness` and `analyse slice-thickness` measure slice thickness with the wedge method of [NEMA MS 5-2018](https://www.nema.org/Standards/view/Determination-of-Slice-Thickness-in-Diagnostic-Magnetic-Resonance-Imaging) (Section 2.2). The SPIRIT phantom has two wedges inclined at α = 15° to the slice plane. For each wedge the analysis:
+`register --analyse slice-thickness` and `analyse slice-thickness` measure slice thickness with the wedge method of [NEMA MS 5-2018](https://www.nema.org/Standards/view/Determination-of-Slice-Thickness-in-Diagnostic-Magnetic-Resonance-Imaging) (Section 2.2). The SPIRIT phantom has two wedges inclined at α = 15 ° to the slice plane. For each wedge the analysis:
 
 1. Maps the wedge ROI corners from the atlas into scan space with the shared elastix-estimated inverse of the registration transform (`Inverse_BSpline_Transform.txt` in the registration directory).
 2. Samples edge-response functions (ERFs) along the wedge's long axis on several parallel lines.
@@ -85,16 +85,15 @@ Warning signs:
 ### Checks before trusting the number
 
 - **Both wedges should agree.** A large difference between wedges suggests the slice is tilted relative to the phantom. The NEMA rotational correction (Section 4) is not applied, so report both values and investigate the difference.
-- **Enough samples across the profile.** NEMA requires at least six pixels across the projected FWHM. Check `fwhm_mm / pixel_size_mm` in the summary CSV. With a 15° wedge the projected FWHM is about 3.7 times the slice thickness, so slices thinner than about 1.6 × the in-plane pixel size fall below this requirement. In the example above, 5.19 / 0.998 ≈ 5.2 pixels, which is below.
-- **The reported thickness is quantised.** `thickness_mm` follows the NEMA procedure as implemented in `nema_slice_thickness`: the half-maximum crossings are rounded up to whole samples. The result therefore moves in steps of `pixel_size_mm × tan α`, about 0.27 mm for 1 mm pixels. `fwhm_mm` in the CSVs uses interpolated crossings, so `fwhm_mm × tan α` gives an unrounded estimate for comparison (1.39 mm for wedge 1 in the example, against the reported 1.34 mm).
+- **Enough samples across the profile.** NEMA requires at least six pixels across the projected FWHM. Check `fwhm_mm / pixel_size_mm` in the summary CSV. With a 15 ° wedge, the projected FWHM is about 3.7 times the slice thickness. Slices thinner than about 1.6 × the in-plane pixel size then fall below the six-pixel requirement. In the example above, 5.19 / 0.998 ≈ 5.2 pixels, which is below.
+- **The reported thickness is quantised.** `thickness_mm` follows the NEMA procedure as implemented in `nema_slice_thickness`: the half-maximum crossings are rounded up to whole samples. The result therefore moves in steps of `pixel_size_mm × tan α`, about 0.27 mm for 1 mm pixels. `fwhm_mm` in the CSVs uses interpolated crossings. `fwhm_mm × tan α` gives an unrounded estimate for comparison. For wedge 1 in the example that estimate is 1.39 mm, against the reported 1.34 mm.
 - **The corner mapping should be accurate.** `slice_thickness.log` records the inverse-transform round-trip residual, which should be well below a voxel. A warning is printed if it exceeds 0.1 mm.
 
 ## Scanner distortion
 
-`register --analyse distortion` and `analyse distortion` estimate scanner
-geometric distortion at the 34 SPIRIT fiducials by reporting the displacement
-induced by the affine and B-spline registration stages after excluding rigid
-pose. The full method and open doubts are in
+`register --analyse distortion` and `analyse distortion` estimate geometric
+distortion at the 34 SPIRIT fiducials. The value is the displacement from the
+affine and B-spline stages, after the rigid pose is excluded. The full method and open doubts are in
 [Scanner distortion](scanner-distortion.md).
 
 ### Terminal summary
@@ -145,7 +144,7 @@ Files are written to the distortion output directory (by default
 
 ## Ethylene glycol thermometry
 
-`analyse eg-thermometry` estimates the temperature of the ethylene glycol NMR vials, U and V (atlas labels 21 and 22), from one or more multi-echo GRE series. The command maps those labels onto the first series, keeps voxels whose echo train has a large sum of absolute differences, and fits the combined echoes with qmri. Field strength defaults to 3 T.
+`analyse eg-thermometry` estimates the temperature of ethylene glycol vials U and V (atlas labels 21 and 22). The input is one or more multi-echo GRE series. The command maps those labels onto the first series. It keeps voxels whose echo train has a large sum of absolute differences, and fits the combined echoes with qmri. Field strength defaults to 3 T.
 
 ### Terminal summary
 

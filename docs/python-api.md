@@ -80,7 +80,61 @@ save_vial_statistics_details_table(
 
 Eroding vial ROIs is usually beneficial because it reduces edge artefacts and
 registration boundary effects. Choose `erosion_voxels` based on your data.
-Tables list all 22 configured vials (`A..V`), including thermometry vials `U` and `V`.
+`compute_vial_statistics_details` returns every configured vial (`A..V`),
+including thermometry vials `U` and `V`.
+
+The table below is one scan with no erosion:
+
+| Vial ID | Product Code | Description           | Mean Intensity | Stdev     | Number of Voxels |
+|---------|--------------|-----------------------|----------------|-----------|------------------|
+| A       | MNCL-0320    | 0.320mM Aqueous MnCl2 | 383.614261     | 77.880100 | 71875            |
+| B       | MNCL-0159    | 0.159mM Aqueous MnCl2 | 279.192702     | 57.907651 | 71748            |
+| C       | MNCL-0110    | 0.110mM Aqueous MnCl2 | 192.972366     | 40.317790 | 72267            |
+| D       | MNCL-0039    | 0.039mM Aqueous MnCl2 | 369.782298     | 63.996589 | 71290            |
+| E       | PVP-0050     | 5% Aqueous PVP NiCl2  | 198.488653     | 42.202034 | 22738            |
+| F       | PVP-0100     | 10% Aqueous PVP NiCl2 | 200.131383     | 37.887874 | 23009            |
+| G       | PVP-0150     | 15% Aqueous PVP NiCl2 | 368.268869     | 61.760893 | 23160            |
+| H       | PVP-0200     | 20% Aqueous PVP NiCl2 | 362.967385     | 64.678591 | 23149            |
+| I       | PVP-0250     | 25% Aqueous PVP NiCl2 | 380.053787     | 66.807876 | 22812            |
+| J       | PVP-0300     | 30% Aqueous PVP NiCl2 | 371.809641     | 66.445551 | 22799            |
+| K       | PVP-0400     | 40% Aqueous PVP NiCl2 | 277.656956     | 47.257150 | 22621            |
+| L       | PVP-0500     | 50% Aqueous PVP       | 282.064033     | 51.086179 | 22879            |
+| M       | MNCL-0078    | 0.078mM Aqueous MnCl2 | 341.567342     | 67.871481 | 24123            |
+| N       | MNCL-0110    | 0.110mM Aqueous MnCl2 | 308.490297     | 59.404350 | 23447            |
+| O       | MNCL-0480    | 0.480mM Aqueous MnCl2 | 397.452877     | 77.854880 | 23916            |
+| P       | MNCL-0039    | 0.039mM Aqueous MnCl2 | 195.410605     | 34.654564 | 22669            |
+| Q       | MNCL-0630    | 0.630mM Aqueous MnCl2 | 274.209387     | 51.286216 | 22456            |
+| R       | MNCL-0320    | 0.320mM Aqueous MnCl2 | 341.248839     | 57.818041 | 22826            |
+| S       | MNCL-0017    | 0.017mM Aqueous MnCl2 | 238.341952     | 45.232980 | 23012            |
+| T       | MNCL-0159    | 0.159mM Aqueous MnCl2 | 359.478665     | 73.337451 | 23881            |
+
+The same scan with `erosion_voxels=1`. Erosion removes boundary voxels, so in
+this scan the standard deviation falls and fewer voxels remain. The printed
+rows are vials A–T. Vials U and V appear when those labels are present in the
+atlas.
+
+| Vial ID | Product Code | Description           | Mean Intensity | Stdev     | Number of Voxels |
+|---------|--------------|-----------------------|----------------|-----------|------------------|
+| A       | MNCL-0320    | 0.320mM Aqueous MnCl2 | 407.986083     | 13.173449 | 42251            |
+| B       | MNCL-0159    | 0.159mM Aqueous MnCl2 | 297.407621     | 10.259056 | 42044            |
+| C       | MNCL-0110    | 0.110mM Aqueous MnCl2 | 205.565967     | 9.084624  | 42347            |
+| D       | MNCL-0039    | 0.039mM Aqueous MnCl2 | 388.539982     | 11.497023 | 42031            |
+| E       | PVP-0050     | 5% Aqueous PVP NiCl2  | 204.181276     | 22.335345 | 11579            |
+| F       | PVP-0100     | 10% Aqueous PVP NiCl2 | 204.625617     | 22.757468 | 11758            |
+| G       | PVP-0150     | 15% Aqueous PVP NiCl2 | 376.756788     | 37.117770 | 11969            |
+| H       | PVP-0200     | 20% Aqueous PVP NiCl2 | 372.564816     | 36.220253 | 11926            |
+| I       | PVP-0250     | 25% Aqueous PVP NiCl2 | 388.671666     | 40.846955 | 11668            |
+| J       | PVP-0300     | 30% Aqueous PVP NiCl2 | 381.078283     | 40.157710 | 11599            |
+| K       | PVP-0400     | 40% Aqueous PVP NiCl2 | 281.891059     | 31.866884 | 11520            |
+| L       | PVP-0500     | 50% Aqueous PVP       | 289.681632     | 27.082627 | 11738            |
+| M       | MNCL-0078    | 0.078mM Aqueous MnCl2 | 355.301416     | 28.396466 | 12574            |
+| N       | MNCL-0110    | 0.110mM Aqueous MnCl2 | 319.399306     | 32.319146 | 12096            |
+| O       | MNCL-0480    | 0.480mM Aqueous MnCl2 | 413.484241     | 36.169857 | 12469            |
+| P       | MNCL-0039    | 0.039mM Aqueous MnCl2 | 200.654553     | 18.833725 | 11530            |
+| Q       | MNCL-0630    | 0.630mM Aqueous MnCl2 | 281.663908     | 28.163795 | 11360            |
+| R       | MNCL-0320    | 0.320mM Aqueous MnCl2 | 351.518779     | 23.100912 | 11662            |
+| S       | MNCL-0017    | 0.017mM Aqueous MnCl2 | 244.778041     | 22.960382 | 11804            |
+| T       | MNCL-0159    | 0.159mM Aqueous MnCl2 | 373.729220     | 31.781529 | 12464            |
 
 ## Slice thickness
 
@@ -113,9 +167,9 @@ receives the same files as the CLI; see
 [Interpreting outputs](interpreting-outputs.md#slice-thickness).
 
 To compute thickness from your own edge-response data, call
-`nema_slice_thickness` directly. It expects a NumPy array of shape
-`(n_samples, n_lines)` in which each column is one edge response function (a
-line up the edge) with the signal increasing along that axis. Multiple columns
+`nema_slice_thickness` directly. It expects a NumPy array of shape `(n_samples, n_lines)`. Each column is one
+edge-response function: a line up the edge, with the signal increasing along
+that axis. Multiple columns
 are averaged as separate edge response functions.
 
 ```python
@@ -127,9 +181,9 @@ spirit_slice_thickness = slice_thickness.nema_slice_thickness(
 )
 ```
 
-Calculation of slice thickness for the two wedges, checking for tilt along
-the y-axis (NEMA MS-5 2018: Equation 6) and calculation of the mean is left
-to the caller. Related helpers are `calculate_slice_profile` and
+The caller calculates slice thickness for the two wedges. The caller also
+checks tilt along the y-axis (NEMA MS-5 2018, Equation 6) and calculates the
+mean. Related helpers are `calculate_slice_profile` and
 `full_width_half_maximum`.
 
 ## Atlas transfer (mapped mask)
